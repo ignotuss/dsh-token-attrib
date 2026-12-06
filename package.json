@@ -1,6 +1,6 @@
 {
   "name": "dsh-token-attrib",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Per-plugin token attribution for DeepSeek Harness sessions: see which plugin, tool, or prompt segment spent your tokens.",
   "type": "module",
   "main": "lib/index.js",
@@ -13,6 +13,7 @@
     "lib",
     "cordis.patch.yml",
     "README.md",
+    "README.zh-CN.md",
     "CHANGELOG.md",
     "LICENSE"
   ],
