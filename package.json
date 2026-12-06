@@ -1,0 +1,50 @@
+{
+  "name": "dsh-token-attrib",
+  "version": "0.1.0",
+  "description": "Per-plugin token attribution for DeepSeek Harness sessions: see which plugin, tool, or prompt segment spent your tokens.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "token",
+    "token-usage",
+    "cost",
+    "observability"
+  ],
+  "license": "MIT",
+  "author": "Ignotus",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ignotuss/dsh-token-attrib.git"
+  },
+  "homepage": "https://github.com/ignotuss/dsh-token-attrib#readme",
+  "bugs": {
+    "url": "https://github.com/ignotuss/dsh-token-attrib/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  }
+}
