@@ -1,6 +1,6 @@
 {
-  "name": "dsh-token-attrib",
-  "version": "0.1.1",
+  "name": "dsh-token-inspector",
+  "version": "0.1.2",
   "description": "Per-plugin token attribution for DeepSeek Harness sessions: see which plugin, tool, or prompt segment spent your tokens.",
   "type": "module",
   "main": "lib/index.js",
@@ -30,11 +30,11 @@
   "author": "Ignotus",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ignotuss/dsh-token-attrib.git"
+    "url": "git+https://github.com/ignotuss/dsh-token-inspector.git"
   },
-  "homepage": "https://github.com/ignotuss/dsh-token-attrib#readme",
+  "homepage": "https://github.com/ignotuss/dsh-token-inspector#readme",
   "bugs": {
-    "url": "https://github.com/ignotuss/dsh-token-attrib/issues"
+    "url": "https://github.com/ignotuss/dsh-token-inspector/issues"
   },
   "engines": {
     "node": ">=22"

@@ -1,7 +1,7 @@
-# dsh-token-attrib
+# dsh-token-inspector
 
-[![npm](https://img.shields.io/npm/v/dsh-token-attrib.svg)](https://www.npmjs.com/package/dsh-token-attrib)
-[![license](https://img.shields.io/npm/l/dsh-token-attrib.svg)](./LICENSE)
+[![npm](https://img.shields.io/npm/v/dsh-token-inspector.svg)](https://www.npmjs.com/package/dsh-token-inspector)
+[![license](https://img.shields.io/npm/l/dsh-token-inspector.svg)](./LICENSE)
 
 **English** | [简体中文](./README.zh-CN.md)
 
@@ -24,20 +24,20 @@ included via `platform: web`).
 Ask the agent inside DSH to run (or use the plugin manager UI):
 
 ```text
-plugin_manager({ action: "install_bundle", target: "dsh-token-attrib" })
+plugin_manager({ action: "install_bundle", target: "dsh-token-inspector" })
 ```
 
 For local development, point it at a directory:
 
 ```text
-plugin_manager({ action: "install_bundle", target: "C:\\path\\to\\dsh-token-attrib" })
+plugin_manager({ action: "install_bundle", target: "C:\\path\\to\\dsh-token-inspector" })
 ```
 
 Installation writes into the current profile's `dsh.profile.bundles` and survives restarts.
 
 ## Usage
 
-- **"Token 统计" (Token stats) tab** at the top of a session: the full dashboard
+- **"Token 消耗明细" (Token usage breakdown) tab** at the top of a session: the full dashboard
   - billed input / uncached input / cache reads / output / steps / per-step schema cost
   - billed-cost ranking by plugin and prompt source (switch to "All sessions" for a cross-session total)
   - per-tool breakdown: calls, argument tokens, result tokens
@@ -47,8 +47,8 @@ Installation writes into the current profile's `dsh.profile.bundles` and survive
 Read-only host endpoint:
 
 ```text
-GET /dsh-token-attrib/api?scope=session&session=<sessionId>
-GET /dsh-token-attrib/api?scope=all
+GET /dsh-token-inspector/api?scope=session&session=<sessionId>
+GET /dsh-token-inspector/api?scope=all
 ```
 
 ## Data and attribution model
@@ -83,9 +83,9 @@ so far (user input, injected context, tool arguments/results, model output). Seg
 Plain ESM, no build step, no third-party runtime dependencies (React is supplied by the DSH client runtime).
 
 ```text
-lib/index.js     host half: registers /dsh-token-attrib/api, reads session events, caches aggregates
+lib/index.js     host half: registers /dsh-token-inspector/api, reads session events, caches aggregates
 lib/attrib.js    multi-frame zstd decode, event folding, per-source attribution, cross-session merge
-lib/client.js    client half: the "Token 统计" view (conversation.view slot)
+lib/client.js    client half: the "Token 消耗明细" view (conversation.view slot)
 cordis.patch.yml bundle insertion
 ```
 

@@ -1,3 +1,3 @@
 - insert:
-    - id: token-attrib
-      name: dsh-token-attrib
+    - id: token-inspector
+      name: dsh-token-inspector

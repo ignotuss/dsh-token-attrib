@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2 — 2026-12-07
+
+更名版本，功能不变。
+
+- 包名 `dsh-token-attrib` → `dsh-token-inspector`（旧包已标记 deprecated，指向本包）。
+- 视图标题与标签页改为「Token 消耗明细」（英文界面显示 Token usage breakdown）。
+- 宿主路由改为 `/dsh-token-inspector/api`，bundles 条目 id 改为 `token-inspector`。
+
 ## 0.1.1 — 2026-12-06
 
 文档版本，无运行时改动。

@@ -1,13 +1,13 @@
-# dsh-token-attrib
+# dsh-token-inspector
 
-[![npm](https://img.shields.io/npm/v/dsh-token-attrib.svg)](https://www.npmjs.com/package/dsh-token-attrib)
-[![license](https://img.shields.io/npm/l/dsh-token-attrib.svg)](./LICENSE)
+[![npm](https://img.shields.io/npm/v/dsh-token-inspector.svg)](https://www.npmjs.com/package/dsh-token-inspector)
+[![license](https://img.shields.io/npm/l/dsh-token-inspector.svg)](./LICENSE)
 
 [English](./README.md) | **简体中文**
 
 **按插件 / 提示词来源归因 DeepSeek Harness（DSH）会话的 token 消耗。**
 
-会话顶部的「Token 统计」标签页会告诉你计费 token 到底花在哪里了——哪个插件、哪个工具、
+会话顶部的「Token 消耗明细」标签页会告诉你计费 token 到底花在哪里了——哪个插件、哪个工具、
 哪段提示词、哪一步。
 
 ## 它回答什么问题
@@ -24,20 +24,20 @@
 在 DSH 里让 agent 执行（或使用插件管理界面）：
 
 ```text
-plugin_manager({ action: "install_bundle", target: "dsh-token-attrib" })
+plugin_manager({ action: "install_bundle", target: "dsh-token-inspector" })
 ```
 
 本地开发时也可以直接指向目录：
 
 ```text
-plugin_manager({ action: "install_bundle", target: "C:\\path\\to\\dsh-token-attrib" })
+plugin_manager({ action: "install_bundle", target: "C:\\path\\to\\dsh-token-inspector" })
 ```
 
 安装会写入当前 profile 的 `dsh.profile.bundles`，重启后依然生效。
 
 ## 使用
 
-- 会话顶部的 **「Token 统计」** 标签页：完整看板
+- 会话顶部的 **「Token 消耗明细」** 标签页：完整看板
   - 计费输入 / 未缓存输入 / 缓存读 / 输出 / 步数 / 每步 schema 成本
   - 按插件 / 提示词来源的计费排行（可切「全部会话」跨会话汇总）
   - 工具明细：调用次数、入参 token、返回体 token
@@ -47,8 +47,8 @@ plugin_manager({ action: "install_bundle", target: "C:\\path\\to\\dsh-token-attr
 宿主接口（只读）：
 
 ```text
-GET /dsh-token-attrib/api?scope=session&session=<sessionId>
-GET /dsh-token-attrib/api?scope=all
+GET /dsh-token-inspector/api?scope=session&session=<sessionId>
+GET /dsh-token-inspector/api?scope=all
 ```
 
 ## 数据与算法
@@ -78,9 +78,9 @@ provider usage（`inputTokens` / `cacheReadTokens` / `cacheWriteTokens` / `outpu
 纯 ESM，无构建步骤、无第三方运行时依赖（React 由 DSH 客户端运行时提供）。
 
 ```text
-lib/index.js     host 半：注册 /dsh-token-attrib/api，读会话事件并缓存全量汇总
+lib/index.js     host 半：注册 /dsh-token-inspector/api，读会话事件并缓存全量汇总
 lib/attrib.js    多帧 zstd 解码、事件折叠、按来源归因、跨会话合并
-lib/client.js    客户端：「Token 统计」视图（conversation.view 槽位）
+lib/client.js    客户端：「Token 消耗明细」视图（conversation.view 槽位）
 cordis.patch.yml bundle 插入声明
 ```
 
